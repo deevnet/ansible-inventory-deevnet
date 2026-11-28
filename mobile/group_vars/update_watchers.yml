@@ -22,7 +22,7 @@ update_watch_private_key: "{{ vault_update_watch_private_key | default('') }}"
 update_watch_hand_checked:
   - item: TP-Link SG2218 firmware
     host: dv02acc001p01
-    url: https://www.tp-link.com/us/support/download/sg2218/
+    url: https://support.omadanetworks.com/us/product/sg2218/ (Firmware; TP-Link's old page redirects here)
     latest: ""
     checked: ""
   - item: Dell BIOS
