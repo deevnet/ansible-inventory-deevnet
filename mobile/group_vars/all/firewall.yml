@@ -267,6 +267,29 @@ firewall_zone_policies:
     destination_net: "{{ hostvars['dv02obj001v01'].env.interfaces.eth0.ip }}/32"
     destination_port: "443"
 
+  # The site link to home (ADR-0047, CHG-0102): the operator's seats reach the
+  # home site's networks, any port, one way. Its own rule, not the internet
+  # rule's: that one now excludes all private space for these zones too.
+  - { from_zone: management, to_alias: deevnet_home, action: pass, name: "home site (ADR-0047)" }
+  - { from_zone: trusted, to_alias: deevnet_home, action: pass, name: "home site (ADR-0047)" }
+
+  # The upstream equipment administered from the operator's seats: the edge
+  # router's admin. The one private address outside both sites these zones
+  # keep, now that their internet rule excludes private space (CHG-0102).
+  - { from_zone: management, to_alias: deevnet_upstream_admin, action: pass, name: "edge router admin" }
+  - { from_zone: trusted, to_alias: deevnet_upstream_admin, action: pass, name: "edge router admin" }
+
+# Networks the policies above name by alias (to_alias). The role writes each as
+# an OPNsense network alias, as it does deevnet_private.
+firewall_aliases:
+  - name: deevnet_home
+    networks: "{{ deevnet_home_networks }}"
+    description: "the home site's networks - management and trusted reach them (ADR-0047)"
+  - name: deevnet_upstream_admin
+    networks:
+      - "{{ hostvars['dv02edg001p01'].env.interfaces.eth0.ip }}/32"
+    description: "upstream equipment administered from management and trusted (CHG-0102)"
+
 # Rules that are never deletion candidates on this substrate, on top of the two
 # anti-lockout rules the role protects by default.
 #
@@ -281,13 +304,14 @@ firewall_protected_descriptions:
   - "ansible: trusted -> management"
 
 # "Internet" excludes private space outside the site (CHG-0023): the internet
-# rules pass to "not deevnet_private" (10/8, 172.16/12, 192.168/16). The operator's
-# seats keep the wider rule - everything outside this site's 10.20.0.0/16 - because
-# upstream equipment such as the edge router's admin is administered from them.
+# rules pass to "not deevnet_private" (10/8, 172.16/12, 192.168/16). Every zone
+# now, the operator's seats too (CHG-0102). They kept the wider rule -
+# everything outside this site's 10.20.0.0/16 - for upstream equipment, and it
+# was also, undeclared, how they reached the home site. Both are their own
+# rules now (the site link and the edge router admin, above), so the wide rule
+# has nothing left to carry. A zone listed here would get it back.
 firewall_site_supernet: "10.20.0.0/16"
-firewall_internet_private_zones:
-  - management
-  - trusted
+firewall_internet_private_zones: []
 
 firewall_internet_zones:
   - management
@@ -347,3 +371,10 @@ firewall_reachability_targets:
          | map(attribute='cidr') | first | split('/') | first }}
     port: 22
     why: "tenant_transit, via management -> tenant_transit (the fabric exit node)"
+  # The home site, via management -> deevnet_home (CHG-0102). The Builder routes
+  # home through its management NIC, so this crosses the core router's site-link
+  # rule. It answers only while the van is at home; at any other venue drop it
+  # for the run (-e) rather than let it roll back a correct policy.
+  - host: "192.168.2.1"
+    port: 443
+    why: "the home site's gateway, via management -> deevnet_home"
