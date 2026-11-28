@@ -8,6 +8,12 @@ deevnet_vlans:
     dhcp_range_start: "10.20.10.100"
     dhcp_range_end: "10.20.10.200"
     wifi_ssid: "DVNTM"
+    # Option 121, each prefix via this VLAN's gateway (ADR-0047 §5): this
+    # site, the home site, and a default entry. RFC 3442 tells a client that
+    # receives option 121 to ignore the router option, so without the default
+    # entry a strict client (Linux, Android) would have no default route. It
+    # replaces a hand-set 10.0.0.0/8 that no declaration described.
+    dhcp_classless_routes: "{{ [firewall_site_supernet] + deevnet_home_networks + ['0.0.0.0/0'] }}"
   storage:
     vlan_id: 20
     subnet: "10.20.20.0/24"

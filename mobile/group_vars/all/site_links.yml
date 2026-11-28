@@ -1,0 +1,24 @@
+---
+# Site links (ADR-0047)
+#
+# The mobile kit is the contractor van: it goes to the home site to deploy and
+# maintain it, so the operator's seats here - management and trusted - reach
+# home's networks. One way only: nothing here accepts a connection from home.
+# The traffic leaves by the WAN, NATed like all outbound traffic, so home sees
+# the van as one client of its network.
+#
+# Named once, here. Everything that has to know about home refers to this list:
+#   - the core router's `deevnet_home` alias and the pass rules for management
+#     and trusted (firewall.yml)
+#   - option 121 on trusted (vlans.yml), so a laptop also on another network
+#     still sends Deevnet traffic through this router
+#   - the Builder's routes via its management NIC (host_vars/dv00bld001p01.yml)
+#
+# 192.168.2.0/24 is the home network as it is today. It leaves this list once
+# the home site is built inside 10.10.0.0/16 (ADR-0047 §1), so the link stops
+# reaching a network of that common number at other venues. When it does, the
+# core router also gets a declared static route to home's core router for
+# 10.10.0.0/16 (§4); until home is built, nothing there answers.
+deevnet_home_networks:
+  - 10.10.0.0/16
+  - 192.168.2.0/24
