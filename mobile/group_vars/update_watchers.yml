@@ -42,3 +42,8 @@ update_watch_hand_checked:
     observed: '_(\d+\.\d+)$'
     latest: ""
     checked: ""
+
+# The watcher's own fine-grained GitHub token (no permissions: public data
+# only), kept in group_vars/all/vault.yml. Unset: advisories are asked
+# unauthenticated, on an allowance others behind the site's address share.
+update_watch_github_token: "{{ vault_update_watch_github_token | default('') }}"
