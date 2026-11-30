@@ -92,3 +92,8 @@ vault_proxmox_notify_email: ""
 # role viewer, used for nothing else.
 vault_omada_watch_client_id: ""
 vault_omada_watch_client_secret: ""
+
+# The update watcher's own fine-grained GitHub token (update_watch, Patch
+# Management v3): no permissions, public repositories read only, for the
+# advisory checks. Optional: empty asks GitHub unauthenticated.
+vault_update_watch_github_token: ""
