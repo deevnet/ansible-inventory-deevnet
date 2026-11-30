@@ -77,14 +77,14 @@ artifacts_podman_images:
   # store's on-disk format and vmauth's config syntax should not move under a
   # rebuild. vmauth ships on the VictoriaMetrics release line, not VictoriaLogs'.
   - name: "victoria-logs"
-    upstream_image: "docker.io/victoriametrics/victoria-logs:v1.52.0"
+    upstream_image: "docker.io/victoriametrics/victoria-logs:v1.55.0"
     dest_subdir: "container-images/victoria-logs"
-    tar_filename: "victoria-logs-v1.52.0.tar"
+    tar_filename: "victoria-logs-v1.55.0.tar"
     latest_symlink: "victoria-logs-latest.tar"
   - name: "vmauth"
-    upstream_image: "docker.io/victoriametrics/vmauth:v1.152.0"
+    upstream_image: "docker.io/victoriametrics/vmauth:v1.156.0"
     dest_subdir: "container-images/vmauth"
-    tar_filename: "vmauth-v1.152.0.tar"
+    tar_filename: "vmauth-v1.156.0.tar"
     latest_symlink: "vmauth-latest.tar"
   # Tenants' metrics store (ADR-0023, CHG-0070): a VictoriaMetrics cluster, one
   # of each component, behind the vmauth above. Pinned together, on one
