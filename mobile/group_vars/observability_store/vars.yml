@@ -34,4 +34,10 @@ victorialogs_metrics_select: "http://127.0.0.1:8481"
 # rules and ntfy login, and the alerting role runs a vmalert per tenant,
 # Alertmanager and ntfy. Needs deevnet-log-user v0.25.0.
 victorialogs_alerting: true
+
+# Each tenant's ingest user may hold this many requests open at once (ADR-0022
+# §6). The store has 2 vCPUs; vmauth's default of 100 a user would let one
+# tenant take all of it. Eight is above what one tenant's shipper opens at a
+# time and leaves the store for the rest. Needs deevnet-log-user v0.31.0.
+victorialogs_vmauth_ingest_max_concurrent_requests: 8
 alerting_ntfy_base_url: "https://ntfy.{{ deevnet_substrate }}.{{ deevnet_root_domain }}"
