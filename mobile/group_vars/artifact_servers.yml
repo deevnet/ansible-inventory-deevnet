@@ -126,11 +126,12 @@ artifacts_podman_images:
   # observability store VM. grafana/grafana IS the OSS edition; the separate
   # grafana/grafana-oss repository has no 13.x tags. Pinned because its SQLite
   # schema migrates forward only.
-  # The tenant downloads server (CHG-0025): static files, read-only.
+  # The tenant downloads server (CHG-0025) and the service proxy (CHG-0046):
+  # one nginx image for both. The 1.30 stable line since CHG-0109.
   - name: "nginx"
-    upstream_image: "docker.io/library/nginx:1.29.1-alpine"
+    upstream_image: "docker.io/library/nginx:1.30.8-alpine"
     dest_subdir: "container-images/nginx"
-    tar_filename: "nginx-1.29.1-alpine.tar"
+    tar_filename: "nginx-1.30.8-alpine.tar"
     latest_symlink: "nginx-latest.tar"
   - name: "grafana"
     upstream_image: "docker.io/grafana/grafana:13.2.2"
