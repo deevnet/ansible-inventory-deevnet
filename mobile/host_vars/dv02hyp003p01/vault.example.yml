@@ -7,3 +7,8 @@
 # Proxmox shows the secret once.
 vault_proxmox_token_id: ""
 vault_proxmox_token_secret: ""
+
+# Root's password for the console and web UI, as a SHA-512 crypt hash, written
+# by scripts/set-root-password-hash.sh and applied by deevnet.builder
+# proxmox_node_base (site.yml --tags root-password).
+vault_pve_root_password_hash: ""
