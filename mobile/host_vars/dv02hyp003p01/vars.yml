@@ -43,3 +43,16 @@ proxmox_ve_major: 9
 # matches; on NVMe it ends in the namespace (`_1`). The 1 TB SATA SSD is the
 # data disk (hypervisor storage standard).
 proxmox_install_disk_serial: "KXG60ZNV1T02_KIOXIA_32NA11ITKC93_1"
+
+# The OS disk's layout at install, in GiB (owner, 2026-12-05): root 100 (the
+# OS plus `local`: ISOs, snippets), swap 8, thin pool `local-lvm` 500 for
+# VMs. The rest of the NVMe, about 340 GiB, is left unallocated in VG `pve`
+# and RESERVED for a future storage-as-a-service; it is not spare for growing
+# local-lvm (a thin pool can grow, never shrink). minfree keeps the usual
+# snapshot headroom inside it. Rendered into the answer file by
+# deevnet-image-factory's scripts/pve-node-answer.
+proxmox_install_lvm:
+  swapsize: 8
+  maxroot: 100
+  maxvz: 500
+  minfree: 16
