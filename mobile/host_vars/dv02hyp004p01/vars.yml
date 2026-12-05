@@ -111,3 +111,7 @@ proxmox_node_access:
       role: DeevnetAutomation
       users: [terraform-prov@pve]
       tokens: [terraform-prov@pve!tf-prov-token]
+
+# The Software Catalog table discovery compares this node with (deevnet.mgmt
+# discover.yml): the test-bench hypervisors have their own.
+discovery_catalog_table: test-bench-hypervisors
