@@ -1,0 +1,30 @@
+# A Dell OptiPlex 7060 Micro, the same model as dv02hyp002p02. Declared
+# 2026-12-05 to build hypervisors hands-free (unattended install over PXE).
+# Built in mobile, then reinstalled from code at home as a dv01 host.
+#
+# Inactive until it is built: no DHCP reservation or DNS record yet.
+infrastructure:
+  form: hv
+  interfaces:
+    # The wired NIC (LOM): PXE, management, vmbr0. The only one used.
+    eth0:
+      mac: "e4:54:e8:66:85:cc"
+    # The wireless NIC is recorded once read from the node. Identity only: no
+    # env.interfaces entry, so no address, reservation or DNS record, and the
+    # node keeps it down.
+
+env:
+  interfaces:
+    eth0:
+      ip: 10.20.99.24
+      purpose: mgmt
+      segment: management
+      wol: true
+      dns:
+        host_a_record: true
+        dhcp_reservation: true
+        cnames:
+          - pve4
+
+proxmox_node: dv02hyp004p01
+proxmox_ve_major: 9

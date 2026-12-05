@@ -70,6 +70,16 @@ switch_ports:
       description: "dv02hyp001p01 management hypervisor"
       native_vlan: 99
       allowed_vlans: [25, 35, 99]
+    # New hypervisors (2026-12-05). Management only until they carry guests;
+    # their tagged VLANs are added then, with no re-cabling.
+    - interface: "gigabitEthernet 1/0/6"
+      description: "dv02hyp003p01 hypervisor"
+      native_vlan: 99
+      allowed_vlans: [99]
+    - interface: "gigabitEthernet 1/0/7"
+      description: "dv02hyp004p01 hypervisor"
+      native_vlan: 99
+      allowed_vlans: [99]
   access:
     # Management segment
     #
