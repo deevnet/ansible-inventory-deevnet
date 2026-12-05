@@ -61,3 +61,30 @@ proxmox_install_lvm:
 # proxmox_node_bootstrap). Its per-MAC GRUB entry boots the local disk unless
 # the node is armed for an install.
 proxmox_node_pxe_first: true
+
+# Storage, per the hypervisor storage standard (deevnet-docs
+# standards/hypervisor-storage). The NVMe is the OS disk; the installer builds
+# its pve volume group, local (ISOs, snippets) and local-lvm (proxmox_install_lvm
+# above) and they are not listed here. About 345 GiB of VG pve stays
+# unallocated: RESERVED for a future storage service, not spare for local-lvm.
+#
+# The data disk, an Inland 1 TB SATA SSD, whole disk (no partition table):
+# volume group vg_data, thin pool data, storage data-lvm, for VMs. Created
+# once with deevnet.builder `make hypervisor-bootstrap ALLOW_CREATE=1`; after an
+# OS reinstall the volume group is found as it is and only the storage entry
+# is put back. The pool leaves about 34 GiB of the VG for its metadata and
+# snapshot headroom.
+proxmox_node_storage:
+  volume_groups:
+    - name: vg_data
+      device: /dev/disk/by-id/ata-Inland_SATA_SSD_IB25ADK0001S02837
+  thin_pools:
+    - vg: vg_data
+      name: data
+      size: 920g
+  storages:
+    - id: data-lvm
+      type: lvmthin
+      vgname: vg_data
+      thinpool: data
+      content: [images, rootdir]
