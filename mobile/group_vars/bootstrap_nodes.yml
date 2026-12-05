@@ -72,6 +72,17 @@ bootstrap_pxe_boot_prompt: "Press <Tab> for boot options, <Enter> to boot defaul
 bootstrap_pxe_timeout: 300
 bootstrap_grub_timeout: 30
 
+# Discovery boot: the Fedora installer held in %pre by kickstart/discovery.ks,
+# with sshd up, so deevnet.builder's `make discover-hw` can read a node's NICs,
+# disks and BIOS before it is declared in full. It never installs or writes a
+# disk. A node points its per-MAC entry here until its own install is ready.
+bootstrap_discovery_image_name: "Discovery boot (Fedora {{ deevnet_fedora_current.release }} installer, no install)"
+bootstrap_discovery_dest_subdir: "fedora/{{ deevnet_fedora_current.release }}"
+bootstrap_discovery_boot_options: >-
+  inst.stage2={{ bootstrap_artifact_server }}/fedora/{{ deevnet_fedora_current.release }}/mirror
+  inst.ks={{ bootstrap_artifact_server }}/kickstart/discovery.ks
+  inst.sshd
+
 # MAC-specific GRUB Configs (UEFI auto-boot without menu)
 # ------------------------------------------------------------------------------
 # These create grub.cfg-XX-XX-XX-XX-XX-XX files for automated installs
@@ -94,6 +105,19 @@ bootstrap_grub_mac_configs:
       inst.repo={{ bootstrap_artifact_server }}/fedora/{{ deevnet_fedora_current.release }}/mirror
       inst.stage2={{ bootstrap_artifact_server }}/fedora/{{ deevnet_fedora_current.release }}/mirror
       inst.ks={{ bootstrap_artifact_server }}/kickstart/builder-node-{{ deevnet_fedora_current.release }}.ks
+
+  # New hypervisors: discovery boot until their Proxmox install is ready.
+  - hostname: dv02hyp003p01
+    mac: "{{ hostvars['dv02hyp003p01'].infrastructure.interfaces.eth0.mac }}"
+    image_name: "{{ bootstrap_discovery_image_name }}"
+    dest_subdir: "{{ bootstrap_discovery_dest_subdir }}"
+    boot_options: "{{ bootstrap_discovery_boot_options }}"
+
+  - hostname: dv02hyp004p01
+    mac: "{{ hostvars['dv02hyp004p01'].infrastructure.interfaces.eth0.mac }}"
+    image_name: "{{ bootstrap_discovery_image_name }}"
+    dest_subdir: "{{ bootstrap_discovery_dest_subdir }}"
+    boot_options: "{{ bootstrap_discovery_boot_options }}"
 
 # DNS Configuration
 # ------------------------------------------------------------------------------
