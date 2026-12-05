@@ -106,18 +106,18 @@ bootstrap_grub_mac_configs:
       inst.stage2={{ bootstrap_artifact_server }}/fedora/{{ deevnet_fedora_current.release }}/mirror
       inst.ks={{ bootstrap_artifact_server }}/kickstart/builder-node-{{ deevnet_fedora_current.release }}.ks
 
-  # New hypervisors: discovery boot until their Proxmox install is ready.
+  # Hypervisors installed hands-free: boot the local disk (disarmed).
+  # deevnet.builder `make hypervisor-install NODE=<host>` arms the entry for
+  # one install and disarms it. To read a node's hardware again, point it at
+  # the discovery boot instead (image_name/dest_subdir/boot_options from
+  # bootstrap_discovery_*), and run `make discover-hw`.
   - hostname: dv02hyp003p01
     mac: "{{ hostvars['dv02hyp003p01'].infrastructure.interfaces.eth0.mac }}"
-    image_name: "{{ bootstrap_discovery_image_name }}"
-    dest_subdir: "{{ bootstrap_discovery_dest_subdir }}"
-    boot_options: "{{ bootstrap_discovery_boot_options }}"
+    local_boot: true
 
   - hostname: dv02hyp004p01
     mac: "{{ hostvars['dv02hyp004p01'].infrastructure.interfaces.eth0.mac }}"
-    image_name: "{{ bootstrap_discovery_image_name }}"
-    dest_subdir: "{{ bootstrap_discovery_dest_subdir }}"
-    boot_options: "{{ bootstrap_discovery_boot_options }}"
+    local_boot: true
 
 # DNS Configuration
 # ------------------------------------------------------------------------------
