@@ -38,6 +38,12 @@ env:
 proxmox_node: dv02hyp004p01
 proxmox_ve_major: 9
 
+# The automation token (terraform-prov@pve!tf-prov-token, proxmox_node_access
+# below), from this host's vault.yml. Issued by deevnet.builder
+# `make hypervisor-access LIMIT=<host> ISSUE_TOKENS=1`, which writes it there.
+proxmox_token_id: "{{ vault_proxmox_token_id }}"
+proxmox_token_secret: "{{ vault_proxmox_token_secret }}"
+
 # The OS disk: the 1 TB NVMe (SK Hynix HFS001TDE9X081N), read by `make discover-hw`
 # 2026-12-05. udev's ID_SERIAL, which the Proxmox installer's disk filter
 # matches; on NVMe it ends in the namespace (`_1`). The 1 TB SATA SSD is the
@@ -88,3 +94,20 @@ proxmox_node_storage:
       vgname: vg_data
       thinpool: data
       content: [images, rootdir]
+
+# Proxmox identities automation uses on this node, applied by deevnet.builder's
+# proxmox_node_access role (site.yml, tag proxmox-access): the same automation
+# user, token and role as dv02hyp001p01. The token is the one the role may issue
+# itself (proxmox_node_access_vault_token), into this host's vault.yml.
+proxmox_node_access_vault_token: "terraform-prov@pve!tf-prov-token"
+proxmox_node_access:
+  roles:
+    - "{{ proxmox_automation_role }}"
+  users:
+    - id: terraform-prov@pve
+      tokens: [tf-prov-token]
+  acls:
+    - path: /
+      role: DeevnetAutomation
+      users: [terraform-prov@pve]
+      tokens: [terraform-prov@pve!tf-prov-token]
