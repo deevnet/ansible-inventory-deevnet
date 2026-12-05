@@ -10,9 +10,12 @@ infrastructure:
     # The wired NIC (LOM): PXE, management, vmbr0. The only one used.
     eth0:
       mac: "e4:54:e8:74:49:98"
-    # The wireless NIC is recorded once read from the node. Identity only: no
-    # env.interfaces entry, so no address, reservation or DNS record, and the
-    # node keeps it down.
+    # The wireless NIC: identity only. No env.interfaces entry, so no address,
+    # reservation or DNS record, and the node keeps it down. Its permanent
+    # MAC, read by `make discover-hw` 2026-12-05 (the installer randomizes the
+    # live one).
+    wlan0:
+      mac: "3c:f0:11:69:84:9e"
 
 env:
   interfaces:
@@ -34,3 +37,9 @@ env:
 
 proxmox_node: dv02hyp003p01
 proxmox_ve_major: 9
+
+# The OS disk: the 1 TB NVMe (KIOXIA KXG60ZNV1T02), read by `make discover-hw`
+# 2026-12-05. udev's ID_SERIAL, which the Proxmox installer's disk filter
+# matches; on NVMe it ends in the namespace (`_1`). The 1 TB SATA SSD is the
+# data disk (hypervisor storage standard).
+proxmox_install_disk_serial: "KXG60ZNV1T02_KIOXIA_32NA11ITKC93_1"
