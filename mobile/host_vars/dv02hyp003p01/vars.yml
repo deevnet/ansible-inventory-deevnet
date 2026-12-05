@@ -56,3 +56,8 @@ proxmox_install_lvm:
   maxroot: 100
   maxvz: 500
   minfree: 16
+
+# Installed hands-free over PXE: UEFI network boot stays first (deevnet.builder
+# proxmox_node_bootstrap). Its per-MAC GRUB entry boots the local disk unless
+# the node is armed for an install.
+proxmox_node_pxe_first: true
