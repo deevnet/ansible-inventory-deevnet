@@ -17,5 +17,3 @@ env:
       dns:
         host_a_record: true
         dhcp_reservation: true
-        cnames:
-          - sdr
