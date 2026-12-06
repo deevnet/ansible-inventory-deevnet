@@ -2,7 +2,7 @@ infrastructure:
   form: pi
   interfaces:
     eth0:
-      mac: "dc:a6:32:c5:a1:4d"
+      mac: "dc:a6:32:c5:a2:fc"
 
 env:
   interfaces:
