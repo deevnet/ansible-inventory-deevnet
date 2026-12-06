@@ -3,6 +3,10 @@ infrastructure:
   interfaces:
     eth0:
       mac: "dc:a6:32:c3:b4:bc"
+    # Wireless: recorded, not addressed by the site (no env entry, so no
+    # reservation or DNS record).
+    wlan0:
+      mac: "dc:a6:32:c3:b4:bd"
 
 env:
   interfaces:
