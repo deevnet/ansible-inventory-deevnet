@@ -1,0 +1,24 @@
+# The SDR Pi: a Pi 4 (2 GB) carrying the CaribouLite HAT. dv00 because it
+# belongs to no site: it plugs in at mobile or at home. At mobile it sits in
+# the Pi lab, on slot 1's port (Gi1/0/14) for now.
+infrastructure:
+  form: pi
+  interfaces:
+    eth0:
+      mac: "2c:cf:67:a6:38:a1"
+    # Wireless: recorded, not addressed by the site (no env entry, so no
+    # reservation or DNS record).
+    wlan0:
+      mac: "2c:cf:67:a6:38:a2"
+
+env:
+  interfaces:
+    eth0:
+      ip: 10.20.30.15
+      purpose: mgmt
+      segment: iot
+      dns:
+        host_a_record: true
+        dhcp_reservation: true
+        cnames:
+          - sdr
