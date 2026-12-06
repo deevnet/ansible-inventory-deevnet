@@ -103,3 +103,8 @@ vault_update_watch_github_token: ""
 # or changing it changes every drive's ID. Make one with
 # python3 -c 'import secrets; print(secrets.token_hex(32))'.
 vault_hardware_id_key: ""
+
+# The factory's maintenance key, private half (ADR-0057). Its public half is
+# factory_maintenance_public_key in main.yml. Make one with
+# ssh-keygen -t ed25519 -N '' -C deevnet-factory-maintenance.
+vault_factory_maintenance_private_key: ""

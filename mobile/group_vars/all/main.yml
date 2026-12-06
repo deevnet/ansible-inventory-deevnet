@@ -161,3 +161,8 @@ deevnet_fedora_previous:
 # Defined here (not just bootstrap_nodes.yml) so the artifacts role can render
 # kickstart templates without depending on group membership overlap.
 bootstrap_artifact_server: "http://artifacts.{{ deevnet_substrate }}.{{ deevnet_root_domain }}"
+
+# The factory's maintenance key, public half (ADR-0057). A first-party tenant opts in
+# to the factory's maintenance by adding it to its machines' authorized_keys, and
+# opts out by removing it. Private half: vault_factory_maintenance_private_key.
+factory_maintenance_public_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEYKIwyQA7pmS4SM4QyQaeFt0Jaj5otxfdVU/L8bk4Zj deevnet-factory-maintenance"
