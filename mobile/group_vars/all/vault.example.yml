@@ -97,3 +97,9 @@ vault_omada_watch_client_secret: ""
 # Management v3): no permissions, public repositories read only, for the
 # advisory checks. Optional: empty asks GitHub unauthenticated.
 vault_update_watch_github_token: ""
+
+# Hardware discovery's drive-ID key (ADR-0056): a drive's ID is HMAC-SHA256 of
+# its model and serial number under this key. One key for every site; losing
+# or changing it changes every drive's ID. Make one with
+# python3 -c 'import secrets; print(secrets.token_hex(32))'.
+vault_hardware_id_key: ""
