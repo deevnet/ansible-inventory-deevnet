@@ -22,9 +22,11 @@ update_watch_private_key: "{{ vault_update_watch_private_key | default('') }}"
 update_watch_hand_checked:
   - item: TP-Link SG2218 firmware
     host: dv02acc001p01
-    url: https://support.omadanetworks.com/us/product/sg2218/ (Firmware; TP-Link's old page redirects here)
-    latest: ""
-    checked: ""
+    # Hardware 1.20 (V1.26 takes the same firmware): pick V1.20 on the page, which
+    # opens on V1.36. The 6.4.x line is for hardware v1.30/v1.36 only.
+    url: https://support.omadanetworks.com/us/product/sg2218/ (Firmware; select V1.20, not the default V1.36)
+    latest: "1.20.24"
+    checked: "2026-12-12"
   - item: Dell BIOS
     host: dv02hyp001p01
     url: "dell.com/support: OptiPlex 7050 Micro, Drivers & Downloads, BIOS"
