@@ -302,6 +302,8 @@ artifacts_to_fetch:
   #          ->  1.3.3   (minimum 1.2.0; IRREVERSIBLE - TP-Link state a
   #                       downgrade needs their support to undo)
   #          ->  1.3.11  (minimum 1.3.1)
+  #          ->  1.3.13  (minimum 1.3.6; IRREVERSIBLE per its release note;
+  #                       CHG-0119)
   #
   # TP-Link publish no checksums for these, so the sha256 below is of what was
   # actually mirrored on 2026-09-09, pinned so a later re-fetch is verified
@@ -332,6 +334,16 @@ artifacts_to_fetch:
     dest_subdir: "firmware/eap650-outdoor"
     dest_filename: "EAP650-Outdoor_1.0_1.3.11_Build_20260703.zip"
     sha256: "1cdb6cfc7fbc6f73295a6342245e30893f6f2c1da4fcd5b281a5aa5e1e1a0e77"
+
+  # Upstream's file name has a space where the others have a hyphen
+  # ("EAP650 Outdoor"). Pinned 2026-12-12 from the owner's download, matched
+  # byte for byte against this URL.
+  - name: "eap650-outdoor-fw-1.3.13"
+    type: "generic"
+    url: "https://static.tp-link.com/upload/firmware/2026/202609/20260924/EAP650%20Outdoor%201.0_1.3.13%20Build%2020260828.zip"
+    dest_subdir: "firmware/eap650-outdoor"
+    dest_filename: "EAP650-Outdoor_1.0_1.3.13_Build_20260828.zip"
+    sha256: "7e5f3a2ad701660d84c14df143667d021f89521c59f1f812c1941175d2214af6"
 
   # =========================================================================
   # SG2218 firmware (dv02acc001p01)
