@@ -25,6 +25,11 @@ switch_lldp: true
 # 2026-12-12 and kept; declared so a factory reset gets it back.
 switch_dns_server: "{{ deevnet_vlans.management.gateway }}"
 
+# Time (deevnet.net switch_vlans, CHG-0123): the gateway, the site's one time
+# source, and plain UTC. Out of the box it was UTC+08:00 with TP-Link's servers.
+switch_ntp_server: "{{ deevnet_vlans.management.gateway }}"
+switch_time_zone: "UTC+00:00"
+
 # Switch port definitions for switch_vlans role
 # Port naming follows TP-Link Omada CLI convention (Cisco-style)
 # Update interface names after confirming via: show interfaces status
