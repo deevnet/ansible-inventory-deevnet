@@ -1,3 +1,5 @@
+# Borrowed from the Pi lab for phase 1 of the Stratum 1 item: the GPS time
+# server (factory image pi-ntp, MicroSD card 07). Its own card is set aside.
 infrastructure:
   form: pi
   interfaces:
@@ -17,3 +19,8 @@ env:
       dns:
         host_a_record: true
         dhcp_reservation: true
+        # The GPS time server (Stratum 1 item, phase 1): a stratum 1 on the
+        # GPS's pulse-per-second while this Pi carries card 07.
+        cnames:
+          - stratum1
+          - ntp1
