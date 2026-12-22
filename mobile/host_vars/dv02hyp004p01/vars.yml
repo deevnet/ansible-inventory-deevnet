@@ -1,12 +1,8 @@
 # A Dell OptiPlex 7060 Micro, the same model as dv02hyp002p02. Declared
 # 2026-12-05 to build hypervisors hands-free (unattended install over PXE).
-# Built in mobile, then reinstalled from code at home as a dv01 host.
-#
-# In hypervisors_pending until Proxmox is installed. Its per-MAC boot entry
-# (bootstrap_nodes.yml) points at the discovery boot meanwhile.
-
-# Cabled on this site's switch again since 2026-12-21, and watched. Still meant
-# to move to the home site once the hypervisor storage converge is done.
+# Installed hands-free 2026-12-05 (CHG-0110). Stays at this site as its
+# tenant hypervisor: the guests of dv02hyp002p02 move here for good
+# (a later change), and that node goes to the home site.
 infrastructure:
   form: hv
   interfaces:
