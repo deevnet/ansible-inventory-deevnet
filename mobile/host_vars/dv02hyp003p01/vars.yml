@@ -115,6 +115,10 @@ proxmox_node_access:
     # the provisioning VM's backup drive (CHG-0128).
     - id: DeevnetUsbMapping
       privs: [Mapping.Audit, Mapping.Modify, Mapping.Use]
+    # The node's own network (proxmox_node_network: the VLAN-aware vmbr0), on
+    # this node only, as dv02hyp002p02's DeevnetFabricNode (CHG-0128).
+    - id: DeevnetNodeNetwork
+      privs: [Sys.Audit, Sys.Modify]
   users:
     - id: terraform-prov@pve
       tokens: [tf-prov-token]
@@ -125,6 +129,10 @@ proxmox_node_access:
       tokens: [terraform-prov@pve!tf-prov-token]
     - path: /mapping/usb
       role: DeevnetUsbMapping
+      users: [terraform-prov@pve]
+      tokens: [terraform-prov@pve!tf-prov-token]
+    - path: /nodes/dv02hyp003p01
+      role: DeevnetNodeNetwork
       users: [terraform-prov@pve]
       tokens: [terraform-prov@pve!tf-prov-token]
 
