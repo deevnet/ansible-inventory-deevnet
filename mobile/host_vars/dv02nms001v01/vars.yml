@@ -33,15 +33,15 @@ env:
           - omada
 
 mgmt_vm:
-  hypervisor: dv02hyp001p01
-  node: dv02hyp001p01
+  hypervisor: dv02hyp003p01
+  node: dv02hyp003p01
   # After identity and provisioning. Adopted devices keep forwarding while the
   # controller is down (ADR-0009), so nothing on site waits for it to boot.
   # `down` covers the container's 120s stop timeout.
   startup: "order=30,up=60,down=150"
   vmid: "{{ deevnet_assigned_vmid | default(0) }}"
   template_prefix: "fedora-server-"
-  storage: local-lvm-big-thin
+  storage: local-lvm
   cores: 2
   # The controller image runs MongoDB inside it.
   memory: 4096
