@@ -67,12 +67,12 @@ service_proxy_vhosts:
     legacy_port: 8443
 
 mgmt_vm:
-  hypervisor: dv02hyp001p01
-  node: dv02hyp001p01
+  hypervisor: dv02hyp003p01
+  node: dv02hyp003p01
   startup: "order=50,up=0,down=60"
   vmid: "{{ deevnet_assigned_vmid | default(0) }}"
   template_prefix: "fedora-server-"
-  storage: local-lvm-big-thin
+  storage: local-lvm
   cores: 2
   # Built at 2 GB before logging had requirements. 4 GB carries VictoriaLogs,
   # vmauth, Grafana, downloads and the metrics store, whose caches are capped
@@ -80,7 +80,7 @@ mgmt_vm:
   # series in about 120 MB). Resize if measurement says so.
   memory: 4096
   # The store's data lives here, not on the OS disk (ADR-0022 §1).
-  data_disk: { device: scsi1, size: 100, storage: local-lvm-big-thin, mount: /srv }
+  data_disk: { device: scsi1, size: 100, storage: data-lvm, mount: /srv }
 
   vlan_tag: 25
   static_ip: 10.20.25.22/24
