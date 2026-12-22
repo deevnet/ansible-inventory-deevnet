@@ -33,7 +33,7 @@ opnsense_gateways:
   - name: TENANT_FABRIC_GW
     zone: tenant_transit
     address: "10.20.50.22"
-    description: "Fabric exit node dv02hyp002p02 (ADR-0018)"
+    description: "Fabric exit node {{ groups['tenant_hypervisors'] | first }} (ADR-0018)"
 
 opnsense_static_routes:
   - network: "10.20.128.0/18"

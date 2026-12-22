@@ -89,7 +89,7 @@ firewall_zone_policies:
     name: "deevnet-api -> tenant hypervisor API"
     protocol: TCP
     source_net: "{{ hostvars['dv02prv001v01'].env.interfaces.eth0.ip }}/32"
-    destination_net: "{{ hostvars['dv02hyp002p02'].env.interfaces.eth0.ip }}/32"
+    destination_net: "{{ hostvars[groups['tenant_hypervisors'] | first].env.interfaces.eth0.ip }}/32"
     destination_port: "8006"
 
   # The wireless controller's Open API, for tenant Wi-Fi keys (ADR-0012 §3,
@@ -371,7 +371,7 @@ firewall_reachability_targets:
   # 10.20.99.22 would prove nothing: proxmox_mgmt_routing answers anything
   # sourced from that address out vmbr0, so it never crosses a zone boundary.
   - host: >-
-      {{ hostvars['dv02hyp002p02'].proxmox_node_network.vlans
+      {{ hostvars[groups['tenant_hypervisors'] | first].proxmox_node_network.vlans
          | selectattr('interface', 'search', 'vmbr0.' ~ deevnet_vlans.tenant_transit.vlan_id | string)
          | map(attribute='cidr') | first | split('/') | first }}
     port: 22

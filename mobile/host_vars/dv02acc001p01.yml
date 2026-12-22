@@ -87,10 +87,14 @@ switch_ports:
       description: "dv02hyp003p01 hypervisor"
       native_vlan: 99
       allowed_vlans: [25, 35, 99]
+    # dv02hyp004p01 takes the tenants over from dv02hyp002p02 (CHG-0129), so
+    # its port matches gi 1/0/13: transit (50) and underlay (51) tagged. It
+    # holds no address on them until the cutover, so both ports carrying them
+    # meanwhile is harmless.
     - interface: "gigabitEthernet 1/0/7"
-      description: "dv02hyp004p01 hypervisor"
+      description: "dv02hyp004p01 tenant hypervisor"
       native_vlan: 99
-      allowed_vlans: [99]
+      allowed_vlans: [50, 51, 99]
   access:
     # Management segment
     #
