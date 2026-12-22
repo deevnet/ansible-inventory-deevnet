@@ -5,10 +5,8 @@
 # In hypervisors_pending until Proxmox is installed. Its per-MAC boot entry
 # (bootstrap_nodes.yml) points at the discovery boot meanwhile.
 
-# Not cabled on this site's switch (gi1/0/6, gi1/0/7 have no link) and likely
-# to move to the home site. Left out of the update and health watchers until
-# it is back on a network (deevnet.builder watch_skipped_hosts).
-watch_skip_reason: "not cabled; expected to move to the home site (2026-12-12)"
+# Cabled on this site's switch again since 2026-12-21, and watched. Still meant
+# to move to the home site once the hypervisor storage converge is done.
 infrastructure:
   form: hv
   interfaces:
@@ -42,6 +40,15 @@ env:
 
 proxmox_node: dv02hyp003p01
 proxmox_ve_major: 9
+
+# Stands in for dv02hyp001p01 while it is reinstalled (CHG-0128): vmbr0 is
+# VLAN-aware like dv02hyp001p01's, so each service VM's tag puts it on its own
+# segment. The node's management address stays untagged on vmbr0.
+proxmox_node_network:
+  bridge:
+    name: vmbr0
+    vlan_aware: true
+    vids: "2-4094"
 
 # The automation token (terraform-prov@pve!tf-prov-token, proxmox_node_access
 # below), from this host's vault.yml. Issued by deevnet.builder
@@ -108,12 +115,20 @@ proxmox_node_access_vault_token: "terraform-prov@pve!tf-prov-token"
 proxmox_node_access:
   roles:
     - "{{ proxmox_automation_role }}"
+    # As on dv02hyp001p01: the automation token may manage USB mappings, for
+    # the provisioning VM's backup drive (CHG-0128).
+    - id: DeevnetUsbMapping
+      privs: [Mapping.Audit, Mapping.Modify, Mapping.Use]
   users:
     - id: terraform-prov@pve
       tokens: [tf-prov-token]
   acls:
     - path: /
       role: DeevnetAutomation
+      users: [terraform-prov@pve]
+      tokens: [terraform-prov@pve!tf-prov-token]
+    - path: /mapping/usb
+      role: DeevnetUsbMapping
       users: [terraform-prov@pve]
       tokens: [terraform-prov@pve!tf-prov-token]
 

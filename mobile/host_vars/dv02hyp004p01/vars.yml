@@ -5,10 +5,8 @@
 # In hypervisors_pending until Proxmox is installed. Its per-MAC boot entry
 # (bootstrap_nodes.yml) points at the discovery boot meanwhile.
 
-# Not cabled on this site's switch (gi1/0/6, gi1/0/7 have no link) and likely
-# to move to the home site. Left out of the update and health watchers until
-# it is back on a network (deevnet.builder watch_skipped_hosts).
-watch_skip_reason: "not cabled; expected to move to the home site (2026-12-12)"
+# Cabled on this site's switch again since 2026-12-21, and watched. Still meant
+# to move to the home site once the hypervisor storage converge is done.
 infrastructure:
   form: hv
   interfaces:

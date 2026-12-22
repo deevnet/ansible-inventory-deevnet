@@ -80,11 +80,13 @@ switch_ports:
       native_vlan: 99
       allowed_vlans: [25, 35, 99]
     # New hypervisors (2026-12-05). Management only until they carry guests;
-    # their tagged VLANs are added then, with no re-cabling.
+    # their tagged VLANs are added then, with no re-cabling. dv02hyp003p01
+    # carries the service VMs while dv02hyp001p01 is reinstalled (CHG-0128),
+    # so its port matches gi 1/0/15.
     - interface: "gigabitEthernet 1/0/6"
       description: "dv02hyp003p01 hypervisor"
       native_vlan: 99
-      allowed_vlans: [99]
+      allowed_vlans: [25, 35, 99]
     - interface: "gigabitEthernet 1/0/7"
       description: "dv02hyp004p01 hypervisor"
       native_vlan: 99
