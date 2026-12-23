@@ -56,10 +56,13 @@ switch_ports:
     # 99 appears in allowed_vlans and as the native VLAN: the role emits the
     # tagged members first, then the untagged native, so the untagged
     # membership wins. This mirrors dv02wap001p01, which works today.
+    # Management only since CHG-0129: the tenants and the exit node's addresses
+    # moved to dv02hyp004p01 (gi 1/0/7), and two nodes on 50 and 51 would both
+    # answer for them.
     - interface: "gigabitEthernet 1/0/13"
-      description: "dv02hyp002p02 tenant hypervisor"
+      description: "dv02hyp002p02 hypervisor (leaving the site)"
       native_vlan: 99
-      allowed_vlans: [50, 51, 99]
+      allowed_vlans: [99]
     # dv02hyp001p01 management hypervisor. Was an ACCESS port on 99, which was
     # sufficient while every management-plane VM sat on the management segment.
     # It is a trunk now so VMs can be placed on other segments, one segment per
