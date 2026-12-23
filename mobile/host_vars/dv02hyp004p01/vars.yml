@@ -215,6 +215,10 @@ proxmox_node_access:
         - VM.Config.CPU
         - VM.Config.Cloudinit
         - VM.Config.Disk
+        # The workload's VM profile (ADR-0046): the API sets scsihw on a clone
+        # before its first start (API 0.29.0). Missing until CHG-0129, when the
+        # first workload since then was built.
+        - VM.Config.HWType
         - VM.Config.Memory
         - VM.Config.Network
         - VM.Config.Options
