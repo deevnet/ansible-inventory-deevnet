@@ -98,13 +98,13 @@ deevnet_vlans:
     vlan_id: 50
     subnet: "10.20.50.0/24"
     gateway: "10.20.50.1"
-    dhcp_enabled: false  # Static: fabric exit nodes only (dv02hyp002p02 = .22)
+    dhcp_enabled: false  # Static: fabric exit nodes only (the tenant hypervisor = .22)
   tenant_underlay:
     vlan_id: 51
     # Deliberately no subnet/gateway, like blackhole below. This segment is
     # VTEP-to-VTEP transport between fabric members; the core router neither
     # routes it nor holds an address on it. Fabric-side addressing (10.20.51.0/24,
-    # dv02hyp002p02 = .22) lives with the fabric, in host_vars/dv02hyp002p02 and ADR-0002.
+    # the tenant hypervisor = .22) lives with the fabric, in its host_vars and ADR-0002.
     dhcp_enabled: false
   management:
     vlan_id: 99

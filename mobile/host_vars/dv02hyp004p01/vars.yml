@@ -2,7 +2,7 @@
 # 2026-12-05 to build hypervisors hands-free (unattended install over PXE).
 # Installed hands-free 2026-12-05 (CHG-0110). Stays at this site as its
 # tenant hypervisor: the guests of dv02hyp002p02 move here for good
-# (a later change), and that node goes to the home site.
+# (CHG-0129), and that node goes to the home site.
 infrastructure:
   form: hv
   interfaces:
@@ -36,6 +36,18 @@ env:
 
 proxmox_node: dv02hyp004p01
 proxmox_ve_major: 9
+
+# The tenant fabric attachment (deevnet.net proxmox_node_network), as on
+# dv02hyp002p02. Prepared ahead of CHG-0129 with the bridge only: VLAN-aware,
+# management untagged on vmbr0 as before. The transit (.22 on 50) and underlay
+# (.22 on 51) addresses, the fabric identity and tenant egress move here from
+# dv02hyp002p02 at the cutover, in the same PR that makes this node the
+# member of tenant_hypervisors.
+proxmox_node_network:
+  bridge:
+    name: vmbr0
+    vlan_aware: true
+    vids: "2-4094"
 
 # The automation token (terraform-prov@pve!tf-prov-token, proxmox_node_access
 # below), from this host's vault.yml. Issued by deevnet.builder
@@ -95,21 +107,71 @@ proxmox_node_storage:
       content: [images, rootdir]
 
 # Proxmox identities automation uses on this node, applied by deevnet.builder's
-# proxmox_node_access role (site.yml, tag proxmox-access): the same automation
-# user, token and role as dv02hyp001p01. The token is the one the role may issue
-# itself (proxmox_node_access_vault_token), into this host's vault.yml.
+# proxmox_node_access role (site.yml, tag proxmox-access). The automation token
+# is the one the role may issue itself (proxmox_node_access_vault_token), into
+# this host's vault.yml.
+#
+# As the tenant hypervisor (CHG-0129) it carries what dv02hyp002p02 does: SDN
+# and this node's network for the fabric, and the Deevnet API's tenant builder.
+# The API's token (deevnet-api@pve!tenants) is a new one on this node; its
+# secret is in group_vars/deevnet_api/vault.yml under this node's name, and the
+# API reads the tenant hypervisor's (group_vars/deevnet_api/vars.yml).
 proxmox_node_access_vault_token: "terraform-prov@pve!tf-prov-token"
 proxmox_node_access:
   roles:
     - "{{ proxmox_automation_role }}"
+    - id: DeevnetFabric
+      privs: [SDN.Allocate, SDN.Audit, SDN.Use]
+    - id: DeevnetFabricNode
+      privs: [Sys.Audit, Sys.Modify]
+    # The Deevnet API's tenant builder (CHG-0010), as on dv02hyp002p02.
+    - id: DeevnetTenantBuilder
+      privs:
+        - Datastore.AllocateSpace
+        - Datastore.AllocateTemplate
+        - Datastore.Audit
+        - SDN.Allocate
+        - SDN.Audit
+        - SDN.Use
+        - VM.Allocate
+        - VM.Audit
+        - VM.Clone
+        - VM.Config.CPU
+        - VM.Config.Cloudinit
+        - VM.Config.Disk
+        - VM.Config.Memory
+        - VM.Config.Network
+        - VM.Config.Options
+        - VM.Migrate
+        - VM.PowerMgmt
+    - id: DeevnetNodeAudit
+      privs: [Sys.Audit]
   users:
     - id: terraform-prov@pve
       tokens: [tf-prov-token]
+    - id: deevnet-api@pve
+      tokens: [tenants]
   acls:
     - path: /
       role: DeevnetAutomation
       users: [terraform-prov@pve]
       tokens: [terraform-prov@pve!tf-prov-token]
+    - path: /sdn
+      role: DeevnetFabric
+      users: [terraform-prov@pve]
+      tokens: [terraform-prov@pve!tf-prov-token]
+    - path: /nodes/dv02hyp004p01
+      role: DeevnetFabricNode
+      users: [terraform-prov@pve]
+      tokens: [terraform-prov@pve!tf-prov-token]
+    - path: /
+      role: DeevnetTenantBuilder
+      users: [deevnet-api@pve]
+      tokens: [deevnet-api@pve!tenants]
+    - path: /nodes
+      role: DeevnetNodeAudit
+      users: [deevnet-api@pve]
+      tokens: [deevnet-api@pve!tenants]
 
 # The Software Catalog table discovery compares this node with (deevnet.mgmt
 # discover.yml): the test-bench hypervisors have their own.

@@ -72,7 +72,8 @@ deevnet_api_minio_tls: true
 deevnet_api_bucket_store_endpoint: "s3.{{ deevnet_substrate }}.{{ deevnet_root_domain }}"
 deevnet_api_bucket_store_public_endpoint: "https://s3.{{ deevnet_substrate }}.{{ deevnet_root_domain }}"
 deevnet_api_bucket_store_capacity_gb: "{{ hostvars[groups['tenant_buckets'] | first].mgmt_vm.data_disk.size }}"
-deevnet_api_proxmox_url: "https://{{ hostvars['dv02hyp002p02'].env.interfaces.eth0.ip | default('10.20.99.22') }}:8006"
+# The tenant hypervisor, whichever node `tenant_hypervisors` names (CHG-0129).
+deevnet_api_proxmox_url: "https://{{ hostvars[groups['tenant_hypervisors'] | first].env.interfaces.eth0.ip }}:8006"
 
 # The wireless controller, for tenant Wi-Fi keys (CHG-0013). Setting this turns
 # key issuance on; empty leaves the wifi-keys routes refusing with a reason,
@@ -109,7 +110,7 @@ deevnet_api_openbao_ca_local: "{{ site_root_ca_file }}"
 # the API's grants under it); the address tenants are given is bao.<site>,
 # the alias on the OpenBao host below its own name.
 deevnet_api_tenant_secrets_namespace: tenants
-# Readers are bound to the tenant fabric's exit node, dv02hyp002p02 on
+# Readers are bound to the tenant fabric's exit node, the tenant hypervisor on
 # tenant_transit: it source-NATs everything leaving the fabric, so OpenBao sees
 # this address for every workload (CHG-0067). A per-workload binding needs
 # tenant->platform traffic exempted from that SNAT.
@@ -131,7 +132,12 @@ deevnet_api_backends:
   minio_admin_access_key: deevnet-api
   minio_admin_secret_key: "{{ vault_minio_deevnet_api_secret | default('') }}"
   proxmox_token_id: "{{ vault_deevnet_api_proxmox_token_id | default('') }}"
-  proxmox_token_secret: "{{ vault_deevnet_api_proxmox_token_secret | default('') }}"
+  # The token is per node (a token secret cannot be carried to another): the
+  # tenant hypervisor's own, vault_deevnet_api_proxmox_token_secret_<node>,
+  # else the unsuffixed one, dv02hyp002p02's (CHG-0129).
+  proxmox_token_secret: >-
+    {{ lookup('vars', 'vault_deevnet_api_proxmox_token_secret_' ~ (groups['tenant_hypervisors'] | first),
+              default=(vault_deevnet_api_proxmox_token_secret | default(''))) }}
   # Base64 of at least 32 bytes: head -c 32 /dev/urandom | base64
   token_hmac_key: "{{ vault_deevnet_api_token_hmac_key | default('') }}"
   # The API's OWN Open API client, not the one omada-wireless.yml uses. Read
