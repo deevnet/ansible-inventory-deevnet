@@ -1,5 +1,8 @@
-# ansible-inventory-deevnet
-Deevnet Host Inventory for Ansible
+# ansible-inventory-deevnet.mobile
+Deevnet Host Inventory for Ansible: the mobile site (site code `02`, `mobile.deevnet.net`).
+
+Each site has its own inventory repository. This one was `ansible-inventory-deevnet` until
+December 2026; GitHub redirects the old name. The home site's inventory is kept separately.
 
 ---
 
