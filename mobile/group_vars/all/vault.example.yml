@@ -108,3 +108,16 @@ vault_hardware_id_key: ""
 # factory_maintenance_public_key in main.yml. Make one with
 # ssh-keygen -t ed25519 -N '' -C deevnet-factory-maintenance.
 vault_factory_maintenance_private_key: ""
+
+# The Slack Agent (deevnet.builder slack_agent; ADR-0061), put in by the
+# operator at the terminal with ansible-vault edit, never in an agent's
+# session. The channel's ID (C…) and the operator's Slack user ID (U…); the
+# app-level token (xapp-…, connections:write) and the bot token (xoxb-…); and
+# a `claude setup-token` token (sk-ant-…) on the operator's subscription,
+# renewed yearly. The role seals the tokens on the Builder; until all five
+# are set the agent is installed and left stopped.
+vault_slack_agent_channel: ""
+vault_slack_agent_slack_user: ""
+vault_slack_agent_app_token: ""
+vault_slack_agent_bot_token: ""
+vault_slack_agent_claude_token: ""
