@@ -166,3 +166,11 @@ bootstrap_artifact_server: "http://artifacts.{{ deevnet_substrate }}.{{ deevnet_
 # to the factory's maintenance by adding it to its machines' authorized_keys, and
 # opts out by removing it. Private half: vault_factory_maintenance_private_key.
 factory_maintenance_public_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEYKIwyQA7pmS4SM4QyQaeFt0Jaj5otxfdVU/L8bk4Zj deevnet-factory-maintenance"
+
+# The work-session key, public half (ADR-0060 §2): authorized for a_autoprov
+# on every Linux host by deevnet.mgmt's session_key role (make session-key).
+# Its private half is enrolled into the session broker on the Builder by the
+# operator at the terminal, never kept in the vault. Empty until it is made.
+deevnet_session_ssh_key: ""
+# Public halves of replaced work-session keys, removed from every host.
+deevnet_session_ssh_keys_retired: []
