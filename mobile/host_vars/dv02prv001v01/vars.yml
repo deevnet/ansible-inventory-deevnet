@@ -65,7 +65,7 @@ mgmt_vm:
       mapping: deevnet-backup
       id: "13fe:6300"
 
-  # vmbr0 is VLAN-aware and the switch port carrying dv02hyp001p01 is a trunk
+  # vmbr0 is VLAN-aware and the switch port carrying dv02hyp003p01 is a trunk
   # (native 99), so the tag puts this interface on Platform.
   vlan_tag: 25
   static_ip: 10.20.25.20/24

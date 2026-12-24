@@ -1,8 +1,8 @@
 # A Dell OptiPlex 7060 Micro, the same model as dv02hyp002p02. Declared
 # 2026-12-05 to build hypervisors hands-free (unattended install over PXE).
 # Installed hands-free 2026-12-05 (CHG-0110). Stays at this site as its
-# tenant hypervisor: the guests of dv02hyp002p02 move here for good
-# (CHG-0129), and that node goes to the home site.
+# tenant hypervisor: the guests of dv02hyp002p02 moved here for good
+# (CHG-0129). On that node's switch port, gi 1/0/13, since 2026-12-24.
 infrastructure:
   form: hv
   interfaces:
