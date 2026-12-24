@@ -171,6 +171,6 @@ factory_maintenance_public_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEYKIwyQA7p
 # on every Linux host by deevnet.mgmt's session_key role (make session-key).
 # Its private half is enrolled into the session broker on the Builder by the
 # operator at the terminal, never kept in the vault. Made 2026-12-24 (CHG-0130).
-deevnet_session_ssh_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINfYfERQZJeTA8X5j3GIX6wytBKVPD6ri/JVrMj1UKxg deevnet-work-session"
+deevnet_session_ssh_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMq5cK/qaiqjjtkWeyJcB6kn0RhNOo/0lYloxIx8tDHE deevnet-work-session"
 # Public halves of replaced work-session keys, removed from every host.
 deevnet_session_ssh_keys_retired: []
