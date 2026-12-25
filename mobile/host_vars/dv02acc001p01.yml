@@ -43,61 +43,41 @@ switch_ports:
       description: "dv02wap001p01 wifi trunk"
       native_vlan: 99
       allowed_vlans: [10, 30, 31, 40, 45, 99]
-    # dv02hyp002p02 tenant hypervisor. Carries the tenant fabric's transit (50) and
-    # underlay (51) segments plus management. Per ADR-0001 a tenant is an
-    # overlay inside the fabric, so creating one never changes this line.
+    # dv02hyp004p01 tenant hypervisor, here since 2026-12-24, when
+    # dv02hyp002p02 was pulled to go to the home site. Carries the tenant
+    # fabric's transit (50) and underlay (51) segments plus management. Per
+    # ADR-0001 a tenant is an overlay inside the fabric, so creating one never
+    # changes this line. Only one node may hold 50 and 51: a second would
+    # answer for the exit node's addresses.
     #
     # native_vlan 99 (not the blackhole 999 the standard calls for) is a
-    # deliberate interim: it keeps dv02hyp002p02's mgmt untagged so vmbr0 needs no
-    # change and the node cannot be lost while the fabric is being built.
-    # Same shape as the dv02wap001p01 trunk above. Moves to 999 with mgmt tagged once
-    # the fabric is proven - see the tenant fabric roadmap.
+    # deliberate interim: it keeps the node's mgmt untagged so vmbr0 needs no
+    # change and the node cannot be lost by a VLAN edit. Same shape as the
+    # dv02wap001p01 trunk above. Moves to 999 with mgmt tagged once the fabric
+    # is proven - see the tenant fabric roadmap.
     #
     # 99 appears in allowed_vlans and as the native VLAN: the role emits the
     # tagged members first, then the untagged native, so the untagged
     # membership wins. This mirrors dv02wap001p01, which works today.
-    # Management only since CHG-0129: the tenants and the exit node's addresses
-    # moved to dv02hyp004p01 (gi 1/0/7), and two nodes on 50 and 51 would both
-    # answer for them.
     - interface: "gigabitEthernet 1/0/13"
-      description: "dv02hyp002p02 hypervisor (leaving the site)"
-      native_vlan: 99
-      allowed_vlans: [99]
-    # dv02hyp001p01 management hypervisor. Was an ACCESS port on 99, which was
-    # sufficient while every management-plane VM sat on the management segment.
-    # It is a trunk now so VMs can be placed on other segments, one segment per
-    # VM (ADR-0013): Platform (25) for the provisioning, identity and tenant
-    # observability VMs, and iot_backend (35) for device messaging. The box has a
-    # single NIC, so there is no second port to trunk instead.
-    #
-    # native_vlan 99, exactly like gi 1/0/13 above and for the same reason: the
-    # hypervisor's own management stays UNTAGGED, so vmbr0 needs no change and
-    # the node cannot be lost by this edit. Only tagged VLANs are added, and
-    # nothing that exists today moves.
-    #
-    # 99 appears in allowed_vlans and as the native VLAN: the role emits the
-    # tagged members first, then the untagged native, so the untagged
-    # membership wins.
-    - interface: "gigabitEthernet 1/0/15"
-      description: "dv02hyp001p01 management hypervisor"
-      native_vlan: 99
-      allowed_vlans: [25, 35, 99]
-    # New hypervisors (2026-12-05). Management only until they carry guests;
-    # their tagged VLANs are added then, with no re-cabling. dv02hyp003p01
-    # carries the service VMs while dv02hyp001p01 is reinstalled (CHG-0128),
-    # so its port matches gi 1/0/15.
-    - interface: "gigabitEthernet 1/0/6"
-      description: "dv02hyp003p01 hypervisor"
-      native_vlan: 99
-      allowed_vlans: [25, 35, 99]
-    # dv02hyp004p01 takes the tenants over from dv02hyp002p02 (CHG-0129), so
-    # its port matches gi 1/0/13: transit (50) and underlay (51) tagged. It
-    # holds no address on them until the cutover, so both ports carrying them
-    # meanwhile is harmless.
-    - interface: "gigabitEthernet 1/0/7"
       description: "dv02hyp004p01 tenant hypervisor"
       native_vlan: 99
       allowed_vlans: [50, 51, 99]
+    # dv02hyp003p01 management hypervisor, here since 2026-12-24, when
+    # dv02hyp001p01 was pulled to go to the home site. A trunk so VMs can be
+    # placed on other segments, one segment per VM (ADR-0013): Platform (25)
+    # and iot_backend (35). The box has a single wired NIC, so there is no
+    # second port to trunk instead.
+    #
+    # native_vlan 99, exactly like gi 1/0/13 above and for the same reason: the
+    # hypervisor's own management stays UNTAGGED.
+    - interface: "gigabitEthernet 1/0/15"
+      description: "dv02hyp003p01 management hypervisor"
+      native_vlan: 99
+      allowed_vlans: [25, 35, 99]
+    # gi 1/0/6 and 1/0/7 carried dv02hyp003p01 and dv02hyp004p01 until
+    # 2026-12-24 and are free. switch_vlans only adds, so dropping them here
+    # does not clear them on the switch: that is done by hand.
   access:
     # Management segment
     #

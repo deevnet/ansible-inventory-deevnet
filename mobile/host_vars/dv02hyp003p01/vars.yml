@@ -1,8 +1,8 @@
 # A Dell OptiPlex 7060 Micro, the same model as dv02hyp002p02. Declared
 # 2026-12-05 to build hypervisors hands-free (unattended install over PXE).
 # Installed hands-free 2026-12-05 (CHG-0110). Stays at this site as its
-# management hypervisor: the guests of dv02hyp001p01 move here for good
-# (CHG-0128), and that node goes to the home site.
+# management hypervisor: the guests of dv02hyp001p01 moved here for good
+# (CHG-0128). On that node's switch port, gi 1/0/15, since 2026-12-24.
 infrastructure:
   form: hv
   interfaces:
@@ -37,9 +37,8 @@ env:
 proxmox_node: dv02hyp003p01
 proxmox_ve_major: 9
 
-# Stands in for dv02hyp001p01 while it is reinstalled (CHG-0128): vmbr0 is
-# VLAN-aware like dv02hyp001p01's, so each service VM's tag puts it on its own
-# segment. The node's management address stays untagged on vmbr0.
+# vmbr0 is VLAN-aware, so each service VM's tag puts it on its own segment
+# (CHG-0128). The node's management address stays untagged on vmbr0.
 proxmox_node_network:
   bridge:
     name: vmbr0
